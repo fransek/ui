@@ -6,7 +6,7 @@ export type ChartConfig = {
   [key: string]: {
     label?: React.ReactNode;
     icon?: React.ComponentType;
-    /** Any CSS color; typically a theme token like "var(--color-chart-1)". */
+    /** Any CSS color; typically a theme token like "var(--chart-1)". */
     color?: string;
   };
 };

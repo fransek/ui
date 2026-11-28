@@ -24,10 +24,10 @@ const headerEdgeStyles = tw("shadow-(--table-header-edge)");
 // gradient, a shadow transitions along with the row's hover color.
 const stickyStyles = {
   start: tw(
-    "bg-background sticky start-0 z-1 shadow-[var(--table-header-edge,0_0_#0000),inset_-1px_0_0_var(--color-border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)] transition-shadow rtl:shadow-[var(--table-header-edge,0_0_#0000),inset_1px_0_0_var(--color-border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)]",
+    "bg-background sticky start-0 z-1 shadow-[var(--table-header-edge,0_0_#0000),inset_-1px_0_0_var(--border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)] transition-shadow rtl:shadow-[var(--table-header-edge,0_0_#0000),inset_1px_0_0_var(--border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)]",
   ),
   end: tw(
-    "bg-background sticky end-0 z-1 shadow-[var(--table-header-edge,0_0_#0000),inset_1px_0_0_var(--color-border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)] transition-shadow rtl:shadow-[var(--table-header-edge,0_0_#0000),inset_-1px_0_0_var(--color-border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)]",
+    "bg-background sticky end-0 z-1 shadow-[var(--table-header-edge,0_0_#0000),inset_1px_0_0_var(--border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)] transition-shadow rtl:shadow-[var(--table-header-edge,0_0_#0000),inset_-1px_0_0_var(--border),inset_0_0_0_100vmax_var(--table-row-bg,transparent)]",
   ),
 };
 
@@ -127,7 +127,7 @@ export function TableHeader(props: TableHeaderProps) {
       "data-sticky": sticky ? "" : undefined,
       ...mergeProps(restProps, {
         className: tw(
-          "data-sticky:bg-background data-sticky:sticky data-sticky:top-0 data-sticky:z-10 data-sticky:[--table-header-edge:inset_0_-1px_0_var(--color-border)]",
+          "data-sticky:bg-background data-sticky:sticky data-sticky:top-0 data-sticky:z-10 data-sticky:[--table-header-edge:inset_0_-1px_0_var(--border)]",
         ),
       }),
     },
@@ -147,7 +147,7 @@ export function TableBody(props: TableBodyProps) {
       className: cn(
         "[&>tr:last-child]:border-b-0",
         striped &&
-          "[&>tr:nth-child(even)]:not-hover:[--table-row-bg:color-mix(in_oklab,var(--color-muted)_10%,transparent)]",
+          "[&>tr:nth-child(even)]:not-hover:[--table-row-bg:color-mix(in_oklab,var(--muted)_10%,transparent)]",
       ),
     }),
   });
@@ -182,7 +182,7 @@ export function TableRow(props: TableRowProps) {
       "data-selected": selected ? "" : undefined,
       ...mergeProps(restProps, {
         className: tw(
-          "border-b bg-(--table-row-bg) transition-colors in-[tbody]:hover:[--table-row-bg:var(--color-hover)] data-selected:[--table-row-bg:color-mix(in_oklab,var(--color-primary-subtle)_50%,transparent)] data-selected:hover:[--table-row-bg:color-mix(in_oklab,var(--color-primary-subtle-hover)_50%,transparent)]",
+          "border-b bg-(--table-row-bg) transition-colors in-[tbody]:hover:[--table-row-bg:var(--hover)] data-selected:[--table-row-bg:color-mix(in_oklab,var(--primary-subtle)_50%,transparent)] data-selected:hover:[--table-row-bg:color-mix(in_oklab,var(--primary-subtle-hover)_50%,transparent)]",
         ),
       }),
     },

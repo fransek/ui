@@ -1,4 +1,25 @@
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Dark mode is set with the `dark` class or `data-theme="dark"`, on the root or
+ * on any element to scope it to a section. `light` / `data-theme="light"` switch
+ * a section back. The `dark:` variant follows the nearest scope for one level of
+ * nesting (a dark section in a light page, or a light section in a dark page).
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(
+      :where(
+        .dark .light,
+        .dark .light *,
+        .dark [data-theme="light"],
+        .dark [data-theme="light"] *,
+        [data-theme="dark"] .light,
+        [data-theme="dark"] .light *,
+        [data-theme="dark"] [data-theme="light"],
+        [data-theme="dark"] [data-theme="light"] *
+      )
+    ) {
+    @slot;
+  }
+}
 
 @layer base {
   body {
