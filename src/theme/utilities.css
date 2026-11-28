@@ -1,50 +1,50 @@
 @utility primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--primary);
+  color: var(--on-primary);
 }
 @utility primary-subtle {
-  background-color: var(--color-primary-subtle);
-  color: var(--color-on-primary-subtle);
+  background-color: var(--primary-subtle);
+  color: var(--on-primary-subtle);
 }
 @utility secondary {
-  background-color: var(--color-secondary);
-  color: var(--color-on-secondary);
+  background-color: var(--secondary);
+  color: var(--on-secondary);
 }
 @utility muted {
-  background-color: var(--color-muted);
-  color: var(--color-on-muted);
+  background-color: var(--muted);
+  color: var(--on-muted);
 }
 @utility success {
-  background-color: var(--color-success);
-  color: var(--color-on-success);
+  background-color: var(--success);
+  color: var(--on-success);
 }
 @utility success-subtle {
-  background-color: var(--color-success-subtle);
-  color: var(--color-on-success-subtle);
+  background-color: var(--success-subtle);
+  color: var(--on-success-subtle);
 }
 @utility warning {
-  background-color: var(--color-warning);
-  color: var(--color-on-warning);
+  background-color: var(--warning);
+  color: var(--on-warning);
 }
 @utility warning-subtle {
-  background-color: var(--color-warning-subtle);
-  color: var(--color-on-warning-subtle);
+  background-color: var(--warning-subtle);
+  color: var(--on-warning-subtle);
 }
 @utility danger {
-  background-color: var(--color-danger);
-  color: var(--color-on-danger);
+  background-color: var(--danger);
+  color: var(--on-danger);
 }
 @utility danger-subtle {
-  background-color: var(--color-danger-subtle);
-  color: var(--color-on-danger-subtle);
+  background-color: var(--danger-subtle);
+  color: var(--on-danger-subtle);
 }
 @utility highlight {
-  background-color: var(--color-highlight);
-  color: var(--color-on-highlight);
+  background-color: var(--highlight);
+  color: var(--on-highlight);
 }
 @utility inverse {
-  background-color: var(--color-inverse);
-  color: var(--color-on-inverse);
+  background-color: var(--inverse);
+  color: var(--on-inverse);
 }
 
 @utility heading-2xl {

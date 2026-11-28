@@ -104,10 +104,10 @@ export const LineNumbers: Story = {
 };
 
 const cssCode = `.button {
-  background: var(--color-primary);
+  background: var(--primary);
 
   &:hover {
-    background: var(--color-primary-hover);
+    background: var(--primary-hover);
   }
 }`;
 

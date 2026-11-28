@@ -203,8 +203,7 @@ export function CodeBlockContent(props: CodeBlockContentProps) {
               data-highlighted-line={highlighted ? "" : undefined}
               className={cn(
                 "flex px-4",
-                highlighted &&
-                  "bg-hover shadow-[inset_2px_0_0_var(--color-primary)]",
+                highlighted && "bg-hover shadow-[inset_2px_0_0_var(--primary)]",
               )}
             >
               {showLineNumbers && (
