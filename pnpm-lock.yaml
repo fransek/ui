@@ -26,6 +26,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.10.0(jiti@2.7.0))
+      '@fransek/form':
+        specifier: ^0.12.0
+        version: 0.12.0(react@19.3.0)(zod@4.4.3)
       '@rollup/plugin-typescript':
         specifier: ^12.3.0
         version: 12.3.0(rollup@4.63.3)(tslib@2.8.1)(typescript@6.0.3)
@@ -714,6 +717,15 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fransek/form@0.12.0':
+    resolution: {integrity: sha512-O164yxz0vPfGOnWUvfkWWF+GNToJq/H+LFZOcduIAv3IT9Y+yQcEDGQO5fnaGznjhrQ66wYd64SKmBkvRWX4Fw==}
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      zod: ^3.0.0 || ^4.0.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -5711,6 +5723,12 @@ snapshots:
       react-dom: 19.3.0(react@19.3.0)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fransek/form@0.12.0(react@19.3.0)(zod@4.4.3)':
+    dependencies:
+      react: 19.3.0
+    optionalDependencies:
+      zod: 4.4.3
 
   '@humanfs/core@0.19.2':
     dependencies:
