@@ -167,3 +167,47 @@ export const DetachedTrigger: Story = {
     ).toBeInTheDocument();
   },
 };
+
+/**
+ * The backdrop covers the screen on a scrolled page. On iOS it is absolutely
+ * positioned, which the story forces so that every browser checks it.
+ */
+export const ScrolledPage: Story = {
+  parameters: { layout: "padded" },
+  args: {
+    backdropProps: { className: "absolute", id: "scrolled-page-backdrop" },
+  },
+  render: (args) => (
+    <div className="flex h-[300vh] flex-col justify-center">
+      <AlertDialog
+        {...args}
+        trigger={<Button variant="outline">Leave page</Button>}
+      >
+        <AlertDialog.Title className="mb-2">
+          Leave without saving?
+        </AlertDialog.Title>
+        <AlertDialog.Description>
+          Your unsaved changes will be lost.
+        </AlertDialog.Description>
+        <AlertDialog.Actions>
+          <AlertDialog.Close render={<Button variant="secondary" />}>
+            Keep editing
+          </AlertDialog.Close>
+        </AlertDialog.Actions>
+      </AlertDialog>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole("button", { name: "Leave page" });
+    trigger.scrollIntoView({ block: "center" });
+    await expect(window.scrollY).toBeGreaterThan(0);
+    await userEvent.click(trigger);
+    await screen.findByRole("alertdialog");
+
+    const backdrop = document.getElementById("scrolled-page-backdrop")!;
+    await expect(getComputedStyle(backdrop).position).toBe("absolute");
+    const { top, bottom } = backdrop.getBoundingClientRect();
+    await expect(top).toBeLessThanOrEqual(0);
+    await expect(bottom).toBeGreaterThanOrEqual(window.innerHeight);
+  },
+};
