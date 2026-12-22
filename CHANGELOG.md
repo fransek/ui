@@ -4,6 +4,13 @@
 
 [1]: https://www.npmjs.com/package/@fransek/ui?activeTab=versions
 
+## [0.24.1](https://github.com/fransek/ui/compare/v0.24.0...v0.24.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **theme:** cover the whole screen with dialog backdrops on iOS ([#210](https://github.com/fransek/ui/issues/210)) ([80445b6](https://github.com/fransek/ui/commit/80445b61713f6bc6080d6db813f8b5d5d9c74590))
+
 ## [0.24.0](https://github.com/fransek/ui/compare/v0.23.0...v0.24.0) (2026-11-29)
 
 
