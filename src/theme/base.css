@@ -29,6 +29,10 @@
     font-optical-sizing: auto;
     font-style: normal;
     font-variation-settings: "wdth" 100;
+    /* On iOS the dialog and drawer backdrops are absolute, so that they reach
+       under the browser's bars. This sizes them to the page, not to the first
+       screen of it. */
+    position: relative;
   }
 
   * {
