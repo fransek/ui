@@ -28,7 +28,11 @@ export function DatePicker(props: DatePickerProps) {
     portalProps,
     positionerProps,
     popupProps,
-    popoverProps: { onOpenChange, ...popoverProps } = {},
+    popoverProps: {
+      onOpenChange,
+      actionsRef: userActionsRef,
+      ...popoverProps
+    } = {},
     value,
     defaultValue,
     onValueChange,
@@ -43,6 +47,8 @@ export function DatePicker(props: DatePickerProps) {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const mergedRef = useMergeRefs(ref, inputRef);
+  const localActionsRef = useRef<BaseUI.Popover.Root.Actions>(null);
+  const actionsRef = userActionsRef ?? localActionsRef;
   const now = new Date();
   const [internalDate, setInternalDate] = useState<Date | undefined>(
     parseDateString(value ?? defaultValue, format, now),
@@ -55,6 +61,9 @@ export function DatePicker(props: DatePickerProps) {
   function handleSelect(selected: Date | undefined) {
     const newValue = selected ? formatDate(selected, format) : "";
     setInputValue(inputRef.current, newValue);
+    // Close through Base UI so a controlled `popoverProps.open` is updated via
+    // `onOpenChange` (reason: "imperative-action") like any other close.
+    actionsRef.current?.close();
   }
 
   return (
@@ -74,6 +83,7 @@ export function DatePicker(props: DatePickerProps) {
       invalid={invalid}
       rightAdornment={
         <BaseUI.Popover.Root
+          actionsRef={actionsRef}
           onOpenChange={(open, e) => {
             onOpenChange?.(open, e);
             if (!open) {
