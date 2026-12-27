@@ -4,6 +4,13 @@
 
 [1]: https://www.npmjs.com/package/@fransek/ui?activeTab=versions
 
+## [0.24.2](https://github.com/fransek/ui/compare/v0.24.1...v0.24.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **date-picker:** close the calendar when a day is picked ([#212](https://github.com/fransek/ui/issues/212)) ([489514a](https://github.com/fransek/ui/commit/489514af7e122744c0a4baae277b238c49c8356d))
+
 ## [0.24.1](https://github.com/fransek/ui/compare/v0.24.0...v0.24.1) (2026-12-22)
 
 
