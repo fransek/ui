@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
-import { expect, screen } from "storybook/test";
+import { expect, screen, waitFor } from "storybook/test";
 import { DatePicker } from "./date-picker";
 
 const meta = {
@@ -89,7 +89,78 @@ export const Controlled: Story = {
       name: "Wednesday, December 20th, 2000",
     });
     await userEvent.click(dateCell);
-    await userEvent.click(button);
     await expect(input).toHaveValue("12/20/2000");
+  },
+};
+
+export const ClosesOnSelect: Story = {
+  args: {
+    defaultValue: "06/10/2024",
+  },
+  play: async ({ canvas, userEvent, step }) => {
+    const input = canvas.getByRole("textbox");
+    const button = canvas.getByRole("button", { name: "Select date" });
+
+    await step("Picking a day closes the calendar", async () => {
+      await userEvent.click(button);
+      await expect(
+        await screen.findByRole("dialog", { name: "Calendar" }),
+      ).toBeInTheDocument();
+      await userEvent.click(
+        screen.getByRole("button", { name: "Saturday, June 15th, 2024" }),
+      );
+      await expect(input).toHaveValue("06/15/2024");
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("dialog", { name: "Calendar" }),
+        ).not.toBeInTheDocument(),
+      );
+    });
+
+    await step("Clearing the selected day closes the calendar", async () => {
+      await userEvent.click(button);
+      await userEvent.click(
+        await screen.findByRole("button", {
+          name: "Saturday, June 15th, 2024, selected",
+        }),
+      );
+      await expect(input).toHaveValue("");
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("dialog", { name: "Calendar" }),
+        ).not.toBeInTheDocument(),
+      );
+    });
+  },
+};
+
+export const ControlledOpen: Story = {
+  args: {
+    defaultValue: "06/10/2024",
+  },
+  render: (args) => {
+    const [open, setOpen] = React.useState(false);
+    return (
+      <div className="flex flex-col gap-2">
+        <DatePicker {...args} popoverProps={{ open, onOpenChange: setOpen }} />
+        <p data-testid="open-state">{open ? "open" : "closed"}</p>
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox");
+    const state = canvas.getByTestId("open-state");
+    await userEvent.click(canvas.getByRole("button", { name: "Select date" }));
+    await expect(state).toHaveTextContent("open");
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Saturday, June 15th, 2024" }),
+    );
+    await expect(input).toHaveValue("06/15/2024");
+    await expect(state).toHaveTextContent("closed");
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("dialog", { name: "Calendar" }),
+      ).not.toBeInTheDocument(),
+    );
   },
 };
