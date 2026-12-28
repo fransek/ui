@@ -1,3 +1,12 @@
+import {
+  chain,
+  createFieldState,
+  Field,
+  FieldState,
+  Form,
+  FormState,
+  SyncValidator,
+} from "@fransek/form";
 import { Eye, EyeOff } from "lucide-react";
 import React from "react";
 import { Button } from "../components/button";
@@ -14,47 +23,31 @@ import { Textarea } from "../components/textarea";
 import { useToast } from "../components/toast";
 import { Toggle } from "../components/toggle";
 
-export function Form() {
+export function SignUpForm() {
   const toast = useToast();
-  const [values, setValues] = React.useState<SignUpValues>(emptyValues);
-  const [errors, setErrors] = React.useState<SignUpErrors>({});
+  const [form, setForm] = React.useState(createInitialState);
   const [isPasswordVisible, setIsPasswordVisible] = React.useState(false);
 
-  const update = <K extends keyof SignUpValues>(
-    key: K,
-    value: SignUpValues[K],
-  ) => {
-    setValues((prev) => ({ ...prev, [key]: value }));
-    setErrors((prev) => ({ ...prev, [key]: undefined }));
-  };
-
-  const handleSubmit: React.DOMAttributes<HTMLFormElement>["onSubmit"] = (
-    event,
-  ) => {
-    event.preventDefault();
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      toast.add({
-        type: "danger",
-        title: "Check the form",
-        description: "Some fields need your attention.",
-      });
-      return;
-    }
-
-    toast.add({
-      type: "success",
-      title: "Account created",
-      description: `Welcome aboard, ${values.name}!`,
-    });
-    setValues(emptyValues);
-  };
+  // Spreads `state` and `onChange` onto a `Field` for the given key.
+  const field = <K extends keyof SignUpFormState>(key: K) => ({
+    state: form[key],
+    onChange: (state: SignUpFormState[K]) =>
+      setForm((prev) => ({ ...prev, [key]: state })),
+  });
 
   return (
-    <form
-      onSubmit={handleSubmit}
+    <Form
+      // Only called once every field is valid. Otherwise the errors are shown
+      // and the first invalid field is focused.
+      onSubmit={async () => {
+        await wait(1000);
+        toast.add({
+          type: "success",
+          title: "Account created",
+          description: `Welcome aboard, ${form.name.value}!`,
+        });
+        setForm(createInitialState());
+      }}
       noValidate
       className="card m-auto flex w-full max-w-xl flex-col gap-4 p-6"
     >
@@ -67,199 +60,294 @@ export function Form() {
         </p>
       </div>
 
-      <Input
-        label="Name"
-        placeholder="Ada Lovelace"
-        value={values.name}
-        onChange={(event) => update("name", event.target.value)}
-        errorMessage={errors.name}
-      />
+      <Field
+        {...field("name")}
+        validation={{ onChange: required("Please enter your name.") }}
+      >
+        {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+          <Input
+            label="Name"
+            placeholder="Ada Lovelace"
+            value={value}
+            onValueChange={handleChange}
+            onBlur={handleBlur}
+            ref={focusRef}
+            errorMessage={errorMessage}
+          />
+        )}
+      </Field>
 
-      <Input
-        label="Email"
-        type="email"
-        placeholder="ada@example.com"
-        value={values.email}
-        onChange={(event) => update("email", event.target.value)}
-        errorMessage={errors.email}
-      />
+      <Field
+        {...field("email")}
+        validation={{
+          onChange: chain(
+            required("Please enter your email."),
+            (value) =>
+              !EMAIL_PATTERN.test(value) &&
+              "Please enter a valid email address.",
+          ),
+          onBlurAsync: checkEmailAvailable,
+        }}
+      >
+        {({
+          value,
+          handleChange,
+          handleBlur,
+          focusRef,
+          errorMessage,
+          isValidating,
+        }) => (
+          <Input
+            label="Email"
+            type="email"
+            placeholder="ada@example.com"
+            value={value}
+            onValueChange={handleChange}
+            onBlur={handleBlur}
+            ref={focusRef}
+            errorMessage={errorMessage}
+            isValidating={isValidating}
+            isValidatingMessage="Checking availability…"
+            description={`Try ${TAKEN_EMAIL} to see async validation.`}
+          />
+        )}
+      </Field>
 
-      <Input
-        label="Password"
-        placeholder="At least 8 characters"
-        value={values.password}
-        onChange={(event) => update("password", event.target.value)}
-        errorMessage={errors.password}
-        infoPopover="Use at least 8 characters with a mix of letters and numbers."
-        type={isPasswordVisible ? "text" : "password"}
-        rightAdornment={
-          <Toggle
-            variant="ghost"
-            size="icon"
-            aria-label="Show password"
-            pressed={isPasswordVisible}
-            onPressedChange={setIsPasswordVisible}
-          >
-            {({ pressed }) =>
-              pressed ? (
-                <EyeOff className="size-4" />
-              ) : (
-                <Eye className="size-4" />
-              )
+      <Field
+        {...field("password")}
+        validation={{
+          onChange: chain(
+            required("Please choose a password."),
+            (value) =>
+              value.length < 8 && "Password must be at least 8 characters.",
+          ),
+        }}
+      >
+        {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+          <Input
+            label="Password"
+            placeholder="At least 8 characters"
+            value={value}
+            onValueChange={handleChange}
+            onBlur={handleBlur}
+            ref={focusRef}
+            errorMessage={errorMessage}
+            infoPopover="Use at least 8 characters with a mix of letters and numbers."
+            type={isPasswordVisible ? "text" : "password"}
+            rightAdornment={
+              <Toggle
+                variant="ghost"
+                size="icon"
+                aria-label="Show password"
+                pressed={isPasswordVisible}
+                onPressedChange={setIsPasswordVisible}
+              >
+                {({ pressed }) =>
+                  pressed ? (
+                    <EyeOff className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )
+                }
+              </Toggle>
             }
-          </Toggle>
-        }
-      />
+          />
+        )}
+      </Field>
 
       <Fieldset legend="Workspace">
-        <Select
-          label="Role"
-          placeholder="Select a role"
-          items={roles}
-          value={values.role}
-          onValueChange={(value) => update("role", value)}
-          errorMessage={errors.role}
-        />
-
-        <NumberField
-          label="Seats"
-          className="sm:w-40"
-          min={1}
-          max={100}
-          value={values.seats}
-          onValueChange={(value) => update("seats", value)}
-          errorMessage={errors.seats}
-          description="How many team members need access?"
-        />
-
-        <RadioGroup
-          label="Plan"
-          value={values.plan}
-          onValueChange={(value) => update("plan", value)}
-          errorMessage={errors.plan}
+        <Field
+          {...field("role")}
+          validation={{ onChange: required("Please select a role.") }}
         >
-          <Radio value="free" label="Free" />
-          <Radio value="pro" label="Pro" />
-          <Radio value="enterprise" label="Enterprise" />
-        </RadioGroup>
+          {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+            <Select
+              label="Role"
+              placeholder="Select a role"
+              items={roles}
+              value={value}
+              onValueChange={handleChange}
+              triggerProps={{ ref: focusRef, onBlur: handleBlur }}
+              errorMessage={errorMessage}
+            />
+          )}
+        </Field>
+
+        <Field
+          {...field("seats")}
+          validation={{
+            onChange: (value) => {
+              if (value == null) return "Please enter the number of seats.";
+              if (value < 1) return "You need at least one seat.";
+            },
+          }}
+        >
+          {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+            <NumberField
+              label="Seats"
+              className="sm:w-40"
+              min={1}
+              max={100}
+              value={value}
+              onValueChange={handleChange}
+              inputProps={{ ref: focusRef, onBlur: handleBlur }}
+              errorMessage={errorMessage}
+              description="How many team members need access?"
+            />
+          )}
+        </Field>
+
+        <Field
+          {...field("plan")}
+          validation={{ onChange: required("Please choose a plan.") }}
+        >
+          {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+            <RadioGroup
+              label="Plan"
+              value={value}
+              onValueChange={handleChange}
+              onBlur={handleBlur}
+              errorMessage={errorMessage}
+            >
+              <Radio value="free" label="Free" ref={focusRef} />
+              <Radio value="pro" label="Pro" />
+              <Radio value="enterprise" label="Enterprise" />
+            </RadioGroup>
+          )}
+        </Field>
       </Fieldset>
 
-      <CheckboxGroup
-        label="Email notifications"
-        description="Choose which updates you want to receive."
-        value={values.notifications}
-        onValueChange={(value) => update("notifications", value)}
+      <Field {...field("notifications")}>
+        {({ value, handleChange, handleBlur }) => (
+          <CheckboxGroup
+            label="Email notifications"
+            description="Choose which updates you want to receive."
+            value={value}
+            onValueChange={handleChange}
+            onBlur={handleBlur}
+          >
+            <Checkbox label="Product updates" value="product" />
+            <Checkbox label="Security alerts" value="security" />
+            <Checkbox label="Weekly digest" value="digest" />
+          </CheckboxGroup>
+        )}
+      </Field>
+
+      <Field {...field("bio")}>
+        {({ value, handleChange, handleBlur }) => (
+          <Textarea
+            label="Bio"
+            placeholder="Tell us a little about yourself"
+            rows={3}
+            value={value}
+            onChange={(event) => handleChange(event.target.value)}
+            onBlur={handleBlur}
+            description="Optional — this appears on your public profile."
+          />
+        )}
+      </Field>
+
+      <Field {...field("newsletter")}>
+        {({ value, handleChange, handleBlur }) => (
+          <Switch
+            label="Subscribe to the newsletter"
+            checked={value}
+            onCheckedChange={handleChange}
+            onBlur={handleBlur}
+            description="Occasional news and tips. Unsubscribe anytime."
+          />
+        )}
+      </Field>
+
+      <Field
+        {...field("terms")}
+        validation={{
+          onChange: required("You must accept the terms to continue."),
+        }}
       >
-        <Checkbox label="Product updates" value="product" />
-        <Checkbox label="Security alerts" value="security" />
-        <Checkbox label="Weekly digest" value="digest" />
-      </CheckboxGroup>
-
-      <Textarea
-        label="Bio"
-        placeholder="Tell us a little about yourself"
-        rows={3}
-        value={values.bio}
-        onChange={(event) => update("bio", event.target.value)}
-        description="Optional — this appears on your public profile."
-      />
-
-      <Switch
-        label="Subscribe to the newsletter"
-        checked={values.newsletter}
-        onCheckedChange={(checked) => update("newsletter", checked)}
-        description="Occasional news and tips. Unsubscribe anytime."
-      />
-
-      <Checkbox
-        label="I accept the terms and conditions"
-        checked={values.terms}
-        onCheckedChange={(checked) => update("terms", checked === true)}
-        errorMessage={errors.terms}
-      />
+        {({ value, handleChange, handleBlur, focusRef, errorMessage }) => (
+          <Checkbox
+            label="I accept the terms and conditions"
+            checked={value}
+            onCheckedChange={handleChange}
+            onBlur={handleBlur}
+            ref={focusRef}
+            errorMessage={errorMessage}
+          />
+        )}
+      </Field>
 
       <div className="flex justify-end gap-2 pt-2">
         <Button
           type="button"
           variant="ghost"
-          onClick={() => {
-            setValues(emptyValues);
-            setErrors({});
-          }}
+          onClick={() => setForm(createInitialState())}
         >
           Reset
         </Button>
-        <Button type="submit">Create account</Button>
+        <FormState>
+          {({ isSubmitting }) => (
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Creating account…" : "Create account"}
+            </Button>
+          )}
+        </FormState>
       </div>
-    </form>
+    </Form>
   );
 }
 
-interface SignUpValues {
-  name: string;
-  email: string;
-  password: string;
-  role: string | null;
-  seats: number | null;
-  plan: string;
-  notifications: string[];
-  bio: string;
-  newsletter: boolean;
-  terms: boolean;
+interface SignUpFormState {
+  name: FieldState<string>;
+  email: FieldState<string>;
+  password: FieldState<string>;
+  role: FieldState<string | null>;
+  seats: FieldState<number | null>;
+  plan: FieldState<string>;
+  notifications: FieldState<string[]>;
+  bio: FieldState<string>;
+  newsletter: FieldState<boolean>;
+  terms: FieldState<boolean>;
 }
 
-type SignUpErrors = Partial<Record<keyof SignUpValues, string>>;
-
-const emptyValues: SignUpValues = {
-  name: "",
-  email: "",
-  password: "",
-  role: null,
-  seats: 1,
-  plan: "",
-  notifications: [],
-  bio: "",
-  newsletter: false,
-  terms: false,
-};
+function createInitialState(): SignUpFormState {
+  return {
+    name: createFieldState(""),
+    email: createFieldState(""),
+    password: createFieldState(""),
+    role: createFieldState<string | null>(null),
+    seats: createFieldState<number | null>(1),
+    plan: createFieldState(""),
+    notifications: createFieldState<string[]>([]),
+    bio: createFieldState(""),
+    newsletter: createFieldState(false),
+    terms: createFieldState(false),
+  };
+}
 
 const roles = [
   { label: "Developer", value: "developer" },
   { label: "Designer", value: "designer" },
   { label: "Product manager", value: "product" },
   { label: "Other", value: "other" },
-] as const;
+];
 
-function validate(values: SignUpValues): SignUpErrors {
-  const errors: SignUpErrors = {};
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TAKEN_EMAIL = "taken@example.com";
 
-  if (!values.name.trim()) {
-    errors.name = "Please enter your name.";
-  }
-  if (!values.email.trim()) {
-    errors.email = "Please enter your email.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = "Please enter a valid email address.";
-  }
-  if (!values.password) {
-    errors.password = "Please choose a password.";
-  } else if (values.password.length < 8) {
-    errors.password = "Password must be at least 8 characters.";
-  }
-  if (!values.role) {
-    errors.role = "Please select a role.";
-  }
-  if (values.seats == null) {
-    errors.seats = "Please enter the number of seats.";
-  } else if (values.seats < 1) {
-    errors.seats = "You need at least one seat.";
-  }
-  if (!values.plan) {
-    errors.plan = "Please choose a plan.";
-  }
-  if (!values.terms) {
-    errors.terms = "You must accept the terms to continue.";
-  }
+function required<T>(message: string): SyncValidator<T> {
+  return (value) => {
+    if (typeof value === "string" ? !value.trim() : !value) return message;
+  };
+}
 
-  return errors;
+async function checkEmailAvailable(value: string) {
+  await wait(800);
+  if (value.toLowerCase() === TAKEN_EMAIL) {
+    return "This email is already registered.";
+  }
+}
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
