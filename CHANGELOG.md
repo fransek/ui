@@ -4,6 +4,13 @@
 
 [1]: https://www.npmjs.com/package/@fransek/ui?activeTab=versions
 
+## [0.24.3](https://github.com/fransek/ui/compare/v0.24.2...v0.24.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* put overlays on a shared stacking layer ([#214](https://github.com/fransek/ui/issues/214)) ([0c54e60](https://github.com/fransek/ui/commit/0c54e60b01dffe67f1cbe3e98638907a02e25fe1))
+
 ## [0.24.2](https://github.com/fransek/ui/compare/v0.24.1...v0.24.2) (2026-12-27)
 
 
