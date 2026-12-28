@@ -4,6 +4,13 @@
 
 [1]: https://www.npmjs.com/package/@fransek/ui?activeTab=versions
 
+## [0.24.4](https://github.com/fransek/ui/compare/v0.24.3...v0.24.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* **theme:** keep the dark variant in the published theme.css ([#216](https://github.com/fransek/ui/issues/216)) ([b914633](https://github.com/fransek/ui/commit/b914633ec4c49836c9e52b020b607f26ed251bf6))
+
 ## [0.24.3](https://github.com/fransek/ui/compare/v0.24.2...v0.24.3) (2026-12-28)
 
 
