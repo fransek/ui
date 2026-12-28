@@ -26,6 +26,7 @@ const twMerge = extendTailwindMerge<"color-pair">({
         "highlight",
         "inverse",
       ],
+      z: [{ z: ["overlay", "toast"] }],
     },
     conflictingClassGroups: {
       "color-pair": ["bg-color", "text-color"],

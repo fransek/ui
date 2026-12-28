@@ -68,7 +68,7 @@ export function Tooltip(props: TooltipProps) {
             <BaseUI.Tooltip.Positioner
               sideOffset={8}
               {...mergeProps(positionerProps, {
-                className: tw("z-10 outline-none"),
+                className: tw("z-overlay outline-none"),
               })}
             >
               <BaseUI.Tooltip.Popup

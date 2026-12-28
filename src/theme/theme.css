@@ -1,3 +1,16 @@
+/*
+ * Stacking layers. Every overlay (dialogs, drawers, popovers, menus, selects,
+ * tooltips) sits on one shared layer and stacks by the order it opened in, so a
+ * popover opened from a dialog shows above it and a dialog opened from a menu
+ * shows above the menu. Toasts sit on the layer above. The page's own
+ * z-indexes stay under both as long as they are lower than `--z-index-overlay`;
+ * set these on `:root` to move the layers.
+ */
+@theme {
+  --z-index-overlay: 1000;
+  --z-index-toast: 1100;
+}
+
 @theme inline {
   --breakpoint-xs: 30rem;
 

@@ -231,7 +231,7 @@ export function Select<T, Multiple extends boolean | undefined = false>(
           <BaseUI.Select.Positioner
             sideOffset={8}
             {...mergeProps(positionerProps, {
-              className: tw("z-10 outline-none select-none"),
+              className: tw("z-overlay outline-none select-none"),
             })}
           >
             <BaseUI.Select.Popup

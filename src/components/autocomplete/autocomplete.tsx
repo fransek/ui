@@ -219,7 +219,7 @@ export function Autocomplete<T = unknown>(props: AutocompleteProps<T>) {
         value={value}
         virtualized={virtualized}
       >
-        <div className="relative w-full">
+        <div className="relative isolate w-full">
           {leftAdornment && (
             <span className="text-muted-fg absolute inset-y-0 left-0 z-10 flex items-center pl-2">
               {leftAdornment}

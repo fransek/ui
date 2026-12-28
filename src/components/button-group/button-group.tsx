@@ -53,7 +53,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
 }
 
 const baseButtonGroupStyles = tw(
-  "*:border-muted dark:*:border-border inline-flex *:relative *:rounded-none *:border *:focus-visible:z-10",
+  "*:border-muted dark:*:border-border isolate inline-flex *:relative *:rounded-none *:border *:focus-visible:z-10",
 );
 
 const orientationStyles = {

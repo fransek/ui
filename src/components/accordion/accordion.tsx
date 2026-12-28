@@ -8,7 +8,7 @@ export type AccordionProps = BaseUI.AccordionRootProps;
 export function Accordion(props: AccordionProps) {
   return (
     <BaseUI.Accordion.Root
-      {...mergeProps(props, { className: tw("w-full") })}
+      {...mergeProps(props, { className: tw("isolate w-full") })}
     />
   );
 }
