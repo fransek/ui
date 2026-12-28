@@ -8,7 +8,7 @@ export function Tabs(props: TabsProps) {
   return (
     <BaseUI.Tabs.Root
       {...mergeProps(props, {
-        className: tw("w-full data-[orientation=vertical]:flex"),
+        className: tw("isolate w-full data-[orientation=vertical]:flex"),
       })}
     />
   );

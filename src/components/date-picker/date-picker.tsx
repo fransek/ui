@@ -111,7 +111,7 @@ export function DatePicker(props: DatePickerProps) {
               sideOffset={8}
               anchor={inputRef}
               {...mergeProps(positionerProps, {
-                className: tw("z-10 outline-none"),
+                className: tw("z-overlay outline-none"),
               })}
             >
               <BaseUI.Popover.Popup

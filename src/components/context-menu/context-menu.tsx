@@ -74,7 +74,7 @@ export function ContextMenu(props: ContextMenuProps) {
       <BaseUI.ContextMenu.Portal {...portalProps}>
         <BaseUI.ContextMenu.Positioner
           {...mergeProps(positionerProps, {
-            className: tw("z-10 outline-none"),
+            className: tw("z-overlay outline-none"),
           })}
         >
           <BaseUI.ContextMenu.Popup

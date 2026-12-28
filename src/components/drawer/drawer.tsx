@@ -149,14 +149,14 @@ export function Drawer(props: DrawerProps) {
               hidden={modal === false}
               {...mergeProps(backdropProps, {
                 className: tw(
-                  "fixed inset-0 min-h-dvh bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] [--backdrop-opacity:0.2] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute dark:[--backdrop-opacity:0.7]",
+                  "z-overlay fixed inset-0 min-h-dvh bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-450 ease-[cubic-bezier(0.32,0.72,0,1)] [--backdrop-opacity:0.2] data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-starting-style:opacity-0 data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute dark:[--backdrop-opacity:0.7]",
                 ),
               })}
             />
             <BaseUI.Drawer.Viewport
               {...mergeProps(viewportProps, {
                 className: cn(
-                  "pointer-events-none fixed inset-0 flex items-stretch p-(--viewport-padding) [--viewport-padding:0px]",
+                  "z-overlay pointer-events-none fixed inset-0 flex items-stretch p-(--viewport-padding) [--viewport-padding:0px]",
                   drawerViewportStyles[direction],
                 ),
               })}

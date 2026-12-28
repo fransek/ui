@@ -163,7 +163,7 @@ const viewportPositionStyles: Record<ToastPosition, string> = {
 };
 
 const baseViewportStyles = tw(
-  "xs:max-w-90 fixed z-50 flex w-[calc(100vw-2rem)] outline-none",
+  "xs:max-w-90 z-toast fixed flex w-[calc(100vw-2rem)] outline-none",
 );
 
 // Shared stacking/animation variables and layout for every toast.

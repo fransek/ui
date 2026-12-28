@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
 import { expect, screen } from "storybook/test";
 import { Button } from "../button";
+import { DatePicker } from "../date-picker";
 import { Dialog } from "./dialog";
 
 const meta = {
@@ -61,5 +62,43 @@ export const DetachedTrigger: Story = {
     await expect(
       await screen.findByText("Detached dialog"),
     ).toBeInTheDocument();
+  },
+};
+
+/**
+ * Dialogs, drawers and popups share the `z-overlay` layer (`--z-index-overlay`,
+ * 1000 by default), so they cover the page's own positioned elements, such as
+ * a `z-50` sticky header or an input's adornment, without any z-index from the
+ * app. Toasts sit above them on `z-toast`.
+ */
+export const AbovePageStacking: Story = {
+  parameters: { layout: "fullscreen" },
+  render: (args) => (
+    <div className="h-[150vh]">
+      <header className="bg-card sticky top-0 z-50 border-b p-4">
+        Sticky header
+      </header>
+      <div className="flex flex-col items-start gap-4 p-4">
+        <DatePicker label="Date" />
+        <Dialog
+          {...args}
+          trigger={<Button variant="outline">Open Dialog</Button>}
+        >
+          <Dialog.Title>Covers the page</Dialog.Title>
+        </Dialog>
+      </div>
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const header = canvas.getByText("Sticky header");
+    const adornment = canvas.getByRole("button", { name: "Select date" });
+    await userEvent.click(canvas.getByRole("button", { name: "Open Dialog" }));
+    await screen.findByText("Covers the page");
+
+    for (const element of [header, adornment]) {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+      await expect(element.contains(hit)).toBe(false);
+    }
   },
 };

@@ -138,4 +138,4 @@ export const listboxGroupLabelStyles = tw(
   "text-muted-fg px-2.5 py-1 text-xs font-medium",
 );
 
-export const listboxPositionerStyles = tw("z-10 outline-none select-none");
+export const listboxPositionerStyles = tw("z-overlay outline-none select-none");

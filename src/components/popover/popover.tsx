@@ -66,7 +66,7 @@ export function Popover(props: PopoverProps) {
             <BaseUI.Popover.Positioner
               sideOffset={8}
               {...mergeProps(positionerProps, {
-                className: tw("z-10 outline-none"),
+                className: tw("z-overlay outline-none"),
               })}
             >
               <BaseUI.Popover.Popup

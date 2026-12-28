@@ -45,7 +45,7 @@ export function Input(props: InputProps) {
     >
       <div className="flex items-stretch gap-2">
         {leftSlot}
-        <div className="relative w-full">
+        <div className="relative isolate w-full">
           {leftAdornment && (
             <span className="text-muted-fg absolute inset-y-0 left-0 z-10 flex items-center pl-2">
               {leftAdornment}

@@ -128,7 +128,7 @@ export function Menu(props: MenuProps) {
             <BaseUI.Menu.Positioner
               sideOffset={8}
               {...mergeProps(positionerProps, {
-                className: tw("z-10 outline-none"),
+                className: tw("z-overlay outline-none"),
               })}
             >
               <BaseUI.Menu.Popup
@@ -326,7 +326,7 @@ export function MenuSubmenu(props: MenuSubmenuProps) {
         <BaseUI.Menu.Positioner
           sideOffset={1}
           {...mergeProps(positionerProps, {
-            className: tw("z-10 outline-none"),
+            className: tw("z-overlay outline-none"),
           })}
         >
           <BaseUI.Menu.Popup
